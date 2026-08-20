@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAMAZ PRO - Maxsus Texnika va Qurilish Materiallari</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- AOS Animation CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Yulduzli Jonli (Live) Orqa Fon -->
+  <div class="stars-container">
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+  </div>
+
+  <!-- Kirish (Login) Bo'limi -->
+  <section id="login-section" class="glass-container" data-aos="zoom-in" data-aos-duration="1000">
+    <div class="logo-area">
+      <i class="fa-solid fa-truck-monster"></i>
+      <h1>KAMAZ PRO</h1>
+    </div>
+    <p class="subtitle">Ishonchli qurilish materiallari va texnika xizmati</p>
+    
+    <form id="login-form">
+      <div class="input-group">
+        <label for="phone"><i class="fa-solid fa-phone"></i> Telefon raqamingiz:</label>
+        <input type="tel" id="phone" placeholder="+998 90 123 45 67" required>
+      </div>
+      <button type="submit" class="btn-primary">Tizimga kirish</button>
+    </form>
+  </section>
+
+  <!-- Asosiy Xizmatlar Bo'limi -->
+  <section id="main-section" class="main-container hidden">
+    <header class="header-banner" data-aos="fade-down">
+      <div class="brand-title">
+        <i class="fa-solid fa-truck-monster"></i>
+        <h2>KAMAZ PRO</h2>
+      </div>
+      <div class="user-badge">
+        <i class="fa-solid fa-user-check"></i>
+        <span id="user-phone"></span>
+      </div>
+    </header>
+
+    <div class="section-title" data-aos="fade-up">
+      <h3>Xizmatlar va Narxlar</h3>
+      <p>O'zingizga kerakli mahsulot yoki texnikani tanlang</p>
+    </div>
+
+    <!-- Mahsulotlar Grid Tarkibi -->
+    <div class="cards-grid">
+
+      <!-- Qum -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-icon"><i class="fa-solid fa-mountain"></i></div>
+        <h3>Qum</h3>
+        <p class="price">1,200,000 UZS / Reys</p>
+        <button class="btn-order" onclick="sendOrder('Qum', '1,200,000 UZS / Reys')">
+          Buyurtma berish <i class="fa-brands fa-telegram"></i>
+        </button>
+      </div>
+
+      <!-- Turpoq -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-icon"><i class="fa-solid fa-earth-americas"></i></div>
+        <h3>Turpoq</h3>
+        <p class="price">800,000 UZS / Reys</p>
+        <button class="btn-order" onclick="sendOrder('Turpoq', '800,000 UZS / Reys')">
+          Buyurtma berish <i class="fa-brands fa-telegram"></i>
+        </button>
+      </div>
+
+      <!-- Klenes -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="card-icon"><i class="fa-solid fa-cubes"></i></div>
+        <h3>Klenes</h3>
+        <p class="price">1,400,000 UZS / Reys</p>
+        <button class="btn-order" onclick="sendOrder('Klenes', '1,400,000 UZS / Reys')">
+          Buyurtma berish <i class="fa-brands fa-telegram"></i>
+        </button>
+      </div>
+
+      <!-- Sheben -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
+        <h3>Sheben</h3>
+        <p class="price">1,500,000 UZS / Reys</p>
+        <button class="btn-order" onclick="sendOrder('Sheben', '1,500,000 UZS / Reys')">
+          Buyurtma berish <i class="fa-brands fa-telegram"></i>
+        </button>
+      </div>
+
+      <!-- G'isht (Donalik) -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="card-icon"><i class="fa-solid fa-house-chimney"></i></div>
+        <h3>G'isht (Donalik)</h3>
+        <p class="price">2,200 UZS / dona</p>
+        <button class="btn-order" onclick="sendOrder('G\'isht (Donalik)', '2,200 UZS / dona')">
+          Buyurtma berish <i class="fa-brands fa-telegram"></i>
+        </button>
+      </div>
+
+      <!-- G'isht (1 Kamaz) -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="600">
+        <div class="card-icon"><i class="fa-solid fa-truck"></i></div>
+        <h3>G'isht (1 Kamaz)</h3>
+        <p class="price">2,500,000 UZS / Reys</p>
+        <button class="btn-order" onclick="sendOrder('G\'isht (1 Kamaz)', '2,500,000 UZS / Reys')">
+          Buyurtma berish <i class="fa-brands fa-telegram"></i>
+        </button>
+      </div>
+
+      <!-- Ekskavator (1 soatlik) -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="700">
+        <div class="card-icon"><i class="fa-solid fa-tractor"></i></div>
+        <h3>Ekskavator (1 soat)</h3>
+        <p class="price">350,000 UZS / Soat</p>
+        <button class="btn-order" onclick="sendOrder('Ekskavator (1 soat)', '350,000 UZS / Soat')">
+          Buyurtma berish <i class="fa-brands fa-telegram"></i>
+        </button>
+      </div>
+
+      <!-- Ekskavator (2 soatlik) -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="800">
+        <div class="card-icon"><i class="fa-solid fa-tractor"></i></div>
+        <h3>Ekskavator (2 soat)</h3>
+        <p class="price">650,000 UZS / 2 Soat</p>
+        <button class="btn-order" onclick="sendOrder('Ekskavator (2 soat)', '650,000 UZS / 2 Soat')">
+          Buyurtma berish <i class="fa-brands fa-telegram"></i>
+        </button>
+      </div>
+
+      <!-- Ekskavator (3 soatlik) -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="900">
+        <div class="card-icon"><i class="fa-solid fa-tractor"></i></div>
+        <h3>Ekskavator (3 soat)</h3>
+        <p class="price">950,000 UZS / 3 Soat</p>
+        <button class="btn-order" onclick="sendOrder('Ekskavator (3 soat)', '950,000 UZS / 3 Soat')">
+          Buyurtma berish <i class="fa-brands fa-telegram"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AOS Animation JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
